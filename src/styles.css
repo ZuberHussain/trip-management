@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Annual Trip Management System (ATMS) — Global RTL Design System
+   English UI Copy + Global RTL Layout + Restrained Enterprise Styling
+   ========================================================================== */
+
+:root {
+  /* Color Palette — Restrained Enterprise Slate & Cobalt */
+  --atms-primary: #1e40af;
+  --atms-primary-hover: #1e3a8a;
+  --atms-primary-subtle: #eff6ff;
+  --atms-primary-border: #bfdbfe;
+
+  --atms-bg: #f8fafc;
+  --atms-surface: #ffffff;
+  --atms-surface-muted: #f1f5f9;
+  --atms-border: #e2e8f0;
+  --atms-border-strong: #cbd5e1;
+
+  --atms-text: #0f172a;
+  --atms-text-secondary: #475569;
+  --atms-text-muted: #64748b;
+
+  /* Semantic Status Colors */
+  --atms-success: #047857;
+  --atms-success-bg: #ecfdf5;
+  --atms-success-border: #a7f3d0;
+
+  --atms-warning: #b45309;
+  --atms-warning-bg: #fffbeb;
+  --atms-warning-border: #fde68a;
+
+  --atms-danger: #b91c1c;
+  --atms-danger-bg: #fef2f2;
+  --atms-danger-border: #fecaca;
+
+  --atms-info: #0369a1;
+  --atms-info-bg: #f0f9ff;
+  --atms-info-border: #bae6fd;
+
+  /* Spacing Scale (4 / 8 / 12 / 16 / 24 / 32px) */
+  --atms-space-1: 0.25rem;
+  --atms-space-2: 0.5rem;
+  --atms-space-3: 0.75rem;
+  --atms-space-4: 1rem;
+  --atms-space-6: 1.5rem;
+  --atms-space-8: 2rem;
+
+  /* Typography */
+  --atms-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* Radii & Shadows (Modest, restrained) */
+  --atms-radius-sm: 0.25rem;
+  --atms-radius-md: 0.375rem;
+  --atms-radius-lg: 0.5rem;
+  --atms-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --atms-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  /* Layout Dimensions */
+  --atms-sidebar-width: 260px;
+  --atms-sidebar-collapsed-width: 72px;
+  --atms-topbar-height: 56px;
+
+  /* Override Bootstrap primary tokens */
+  --bs-primary: #1e40af;
+  --bs-primary-rgb: 30, 64, 175;
+  --bs-body-bg: var(--atms-bg);
+  --bs-body-color: var(--atms-text);
+  --bs-border-color: var(--atms-border);
+  --bs-border-radius: var(--atms-radius-md);
+  --bs-border-radius-sm: var(--atms-radius-sm);
+  --bs-border-radius-lg: var(--atms-radius-lg);
+}
+
+html,
+body {
+  block-size: 100%;
+  margin: 0;
+  font-family: var(--atms-font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--atms-text);
+  background-color: var(--atms-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--atms-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Directional & Bidi Utilities
+   ========================================================================== */
+
+/* Isolate naturally LTR tokens (emails, IDs, filenames, phone numbers, URLs, codes) */
+.ltr-value {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  text-align: start;
+}
+
+/* Mirror only direction-sensitive icons (navigation chevrons/arrows) in RTL */
+[dir='rtl'] .bi-flip-rtl {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Logical utility helpers */
+.text-start-logical {
+  text-align: start;
+}
+
+.text-end-logical {
+  text-align: end;
+}
+
+/* ==========================================================================
+   Shared Enterprise Surface & Control Consistency
+   ========================================================================== */
+
+.atms-card {
+  background-color: var(--atms-surface);
+  border: 1px solid var(--atms-border);
+  border-radius: var(--atms-radius-lg);
+  box-shadow: var(--atms-shadow-sm);
+}
+
+.atms-section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--atms-text);
+  margin-block-end: var(--atms-space-1);
+}
+
+.atms-muted-label {
+  font-size: 0.8125rem;
+  color: var(--atms-text-muted);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--atms-primary);
+  --bs-btn-border-color: var(--atms-primary);
+  --bs-btn-hover-bg: var(--atms-primary-hover);
+  --bs-btn-hover-border-color: var(--atms-primary-hover);
+  --bs-btn-active-bg: var(--atms-primary-hover);
+  --bs-btn-active-border-color: var(--atms-primary-hover);
+}
+
+.btn {
+  font-weight: 500;
+  border-radius: var(--atms-radius-md);
+}
+
+.form-control,
+.form-select {
+  border-color: var(--atms-border-strong);
+  border-radius: var(--atms-radius-md);
+  font-size: 0.9rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--atms-primary);
+  box-shadow: 0 0 0 0.2rem rgba(30, 64, 175, 0.14);
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--atms-text-secondary);
+  margin-block-end: var(--atms-space-1);
+}
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--atms-border);
+  margin-block-end: 0;
+}
+
+.table > thead > tr > th {
+  background-color: var(--atms-surface-muted);
+  color: var(--atms-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-block-end: 1px solid var(--atms-border-strong);
+  padding-block: 0.65rem;
+  padding-inline: 0.85rem;
+  white-space: nowrap;
+}
+
+.table > tbody > tr > td {
+  padding-block: 0.7rem;
+  padding-inline: 0.85rem;
+  vertical-align: middle;
+  font-size: 0.875rem;
+}
+
+/* Modal backdrop & RTL alignment safeguards */
+.atms-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.45);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--atms-space-4);
+  overflow-y: auto;
+}
+
+.atms-modal-dialog {
+  background-color: var(--atms-surface);
+  border: 1px solid var(--atms-border);
+  border-radius: var(--atms-radius-lg);
+  box-shadow: var(--atms-shadow-md);
+  inline-size: 100%;
+  max-block-size: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.atms-modal-sm {
+  max-inline-size: 440px;
+}
+
+.atms-modal-md {
+  max-inline-size: 600px;
+}
+
+.atms-modal-lg {
+  max-inline-size: 820px;
+}
+
+.atms-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--atms-space-4);
+  padding-inline: var(--atms-space-6);
+  border-block-end: 1px solid var(--atms-border);
+}
+
+.atms-modal-body {
+  padding: var(--atms-space-6);
+  overflow-y: auto;
+}
+
+.atms-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--atms-space-2);
+  padding-block: var(--atms-space-3);
+  padding-inline: var(--atms-space-6);
+  border-block-start: 1px solid var(--atms-border);
+  background-color: var(--atms-surface-muted);
+}
