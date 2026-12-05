@@ -1,59 +1,150 @@
-# TripManagement
+# Trip Management System — Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.1.
+Angular 20 frontend for the Trip Management System. Built frontend-first with mock providers; backend integration is a separate future phase.
 
-## Development server
+## Tech Stack
 
-To start a local development server, run:
+- **Framework:** Angular 20 (standalone components, strict TypeScript)
+- **UI:** Bootstrap 5 + Bootstrap Icons
+- **State:** Angular Signals (no NgRx)
+- **Forms:** Reactive Forms
+- **Routing:** Lazy-free route config with permission guards
+- **Testing:** Karma + Jasmine (unit), no e2e framework configured
 
-```bash
-ng serve
-```
+## Getting Started
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Prerequisites
 
-## Code scaffolding
+- Node.js 20+
+- npm 10+
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Install
 
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
-
-To build the project run:
+### Run dev server
 
 ```bash
-ng build
+npm start
+# or: ng serve
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Open `http://localhost:4200/`. The app auto-reloads on source changes.
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+### Build
 
 ```bash
-ng test
+npm run build
 ```
 
-## Running end-to-end tests
+Output goes to `dist/trip-management/`. Production build optimizes for performance.
 
-For end-to-end (e2e) testing, run:
+### Watch (dev build)
 
 ```bash
-ng e2e
+npm run watch
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### Tests
 
-## Additional Resources
+```bash
+npm test
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Project Structure
+
+```
+src/app/
+  core/
+    auth/        — AuthService (mock profiles), PermissionService, permission constants, token service
+    config/      — API config (capacity policy), navigation config
+    data/        — domain models, capacity utils, MockAtmsStore (in-memory mock data)
+    guards/      — authGuard, permissionGuard
+    interceptors/ — auth, error interceptors
+    layout/      — app layout, topbar, sidebar, footer
+    pages/       — login, access-denied
+  features/
+    dashboard/           — statistics cards + charts (no tables)
+    trips/               — trip CRUD, status actions, department allocation modal
+    department-allocation/ — trip selection, capacity summary, coordinator assignment, capacity edit
+    member-assignment/    — coordinator/dept selection, primary member form, companions, document upload
+    assignment-list/      — trip/department filters, assignment table, companion viewer
+    trip-details/         — trip summary, capacity distribution, department tabs
+    reports/              — report type cards, preview, export placeholders
+  shared/
+    components/  — DataTable, SearchableSelect, SearchInput, ModalDialog, ConfirmDialog,
+                   StatusBadge, StatCard, CapacitySummary, DocumentUpload, Empty/Loading/Error states
+    directives/  — hasPermission
+    models/      — page request/result, table column, API response
+    services/    — NotificationService, ModalService
+    utils/       — date formatting helpers
+```
+
+## Architecture Conventions
+
+### Provider / Service split
+
+Each feature has three layers:
+
+1. **Models** (`features/<name>/models/`) — DTOs and draft types.
+2. **Provider** (`features/<name>/services/<name>.provider.ts`) — data access boundary. Defines an interface, an injection token, and a mock implementation backed by `MockAtmsStore`.
+3. **Service** (`features/<name>/services/<name>.service.ts`) — thin wrapper the page injects. Never import the store directly in pages.
+
+When moving to a real backend, replace the mock provider with an `HttpClient`-based provider. The page and service stay unchanged.
+
+### Permission system
+
+- Permission codes live in `core/auth/permission.constants.ts` (single source of truth).
+- `PermissionService` exposes a reactive signal and `hasPermission(code)`.
+- `hasPermission` structural directive gates template blocks.
+- `permissionGuard` blocks restricted routes and redirects to `/access-denied` or `/login`.
+- Sidebar items are filtered by `requiredPermissions`.
+- Role switching is mocked via `AuthService.loginAsMockUser(profile)` (Admin / Coordinator / Viewer).
+
+### Mock auth profiles
+
+`AuthService` auto-restores a session as **Admin** on startup. Switch profiles via the topbar role switcher to test Coordinator and Viewer scenarios.
+
+### RTL & English-only constraints
+
+- `index.html` sets `dir="rtl"`.
+- Use logical CSS properties (`margin-inline`, `padding-inline`, `border-inline-start`) — never `left`/`right`.
+- Numeric/identifier values (IDs, dates, capacities, phone numbers) are wrapped in `.ltr-value` so they render left-to-right inside RTL text.
+- All UI copy is English only.
+
+### Capacity policy
+
+`APP_POLICY_CONFIG.capacityPolicy` controls whether companions count toward capacity (`'primaryOnly'` vs `'totalTravelers'`). Toggle it in `core/config/api.config.ts`.
+
+## Available Routes
+
+| Route | Permission |
+|-------|------------|
+| `/dashboard` | `Dashboard.View` |
+| `/trips` | `Trip.View` |
+| `/department-allocation` | `TripDepartment.View` |
+| `/member-assignment` | `MemberAssignment.Create` |
+| `/assignment-list` | `MemberAssignment.View` |
+| `/trip-details` | `TripDetails.View` |
+| `/reports` | `TripReport.View` |
+| `/login` | public |
+| `/access-denied` | public |
+
+## Roadmap Status
+
+Phases 0–12 (frontend) are complete. Phase 13 (backend integration: .NET Clean Architecture, SQL Server, HttpClient providers, file storage) is a separate future plan.
+
+See `Requirements/07-IMPLEMENTATION-ROADMAP.md` for the full breakdown and `docs/implementation-guides/` for step-by-step feature guides.
+
+## Implementation Guides
+
+- `docs/implementation-guides/department-allocation-guide.md`
+- `docs/implementation-guides/member-assignment-guide.md`
+
+## Notes
+
+- No ESLint is configured; `ng build` is the primary verification (strict TypeScript + Angular template checking).
+- Bundle budget is set to 1 MB initial (currently ~1.08 MB — non-blocking warning).
+- `ASSUMPTIONS.md` records the confirmed business rules (capacity policy, external members, coordinator cardinality, companion fields, document requirements, completion/closure rules, delete/withdraw policy).
